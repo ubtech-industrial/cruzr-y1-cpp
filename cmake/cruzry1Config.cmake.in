@@ -1,0 +1,6 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_dependency(rosa CONFIG)
+include("${CMAKE_CURRENT_LIST_DIR}/cruzry1Targets.cmake")
+check_required_components(cruzry1)
