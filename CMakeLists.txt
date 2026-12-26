@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.24)
 project(
   cruzr-y1
-  VERSION 0.1.0
+  VERSION 0.2.0
   LANGUAGES CXX)
 
 include(GNUInstallDirs)
@@ -21,7 +21,7 @@ if(NOT TARGET rosa::rosa)
   FetchContent_Declare(
     rosa
     GIT_REPOSITORY "https://github.com/ubtech-industrial/rosa-cpp.git"
-    GIT_TAG "7160b2a3bc9a9e74d7088acb456098ff20dc4b6c")
+    GIT_TAG "7affe5287155d65c5d4a8506b8988488af05df3d")
   FetchContent_MakeAvailable(rosa)
 endif()
 

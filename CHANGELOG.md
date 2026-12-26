@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.0-alpha.1]
+
+### Added
+
+- Add inline frame ID constants in `cruzry1/geometry/Frame.h` for reference and parent frames and calibrated child frames, allowing consumers to use canonical frame IDs instead of hardcoded frame-name strings.
+- Add `kJointGroupTorso` with value `"torso"`, and make `jointIdsForGroup` return the torso lift joint for the torso group.
+
+### Changed
+
+- Product hardware ID constants in `cruzry1::hardware` for cameras, IMUs, joints, joint groups, and 2D LiDAR now use `rosa::hardware::CameraId`, `rosa::hardware::ImuId`, `rosa::hardware::JointId`, `rosa::hardware::JointGroupId`, and `rosa::hardware::Lidar2DId`. These are aliases of `std::string`, so existing `std::string` usage remains compatible, no extra type safety is added, and no caller migration is required.
+- Rename joint constants from `kJointL*`/`kJointR*` to `kJointLeft*`/`kJointRight*`, and their string values from `joint-l-*`/`joint-r-*` to `joint-left-*`/`joint-right-*`. Stored identifiers such as `joint-l-elbow-roll` and `joint-r-elbow-roll` become `joint-left-elbow-roll` and `joint-right-elbow-roll`, including persisted configurations and literal strings; update saved configurations and hardcoded strings accordingly.
+
 ## [0.1.0-alpha.1]
 
 ### Added

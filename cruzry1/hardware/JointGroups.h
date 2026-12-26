@@ -12,12 +12,15 @@ namespace cruzry1::hardware {
 
 inline ::std::vector<::std::string> jointIdsForGroup(const ::std::string& groupId) {
     const ::std::vector<::std::string> left{
-        kJointLShoulderPitch, kJointLShoulderRoll, kJointLShoulderYaw, kJointLElbowRoll,
-        kJointLElbowYaw,      kJointLWristRoll,    kJointLWristPitch,
+        kJointLeftShoulderPitch, kJointLeftShoulderRoll, kJointLeftShoulderYaw, kJointLeftElbowRoll,
+        kJointLeftElbowYaw,      kJointLeftWristRoll,    kJointLeftWristPitch,
     };
     const ::std::vector<::std::string> right{
-        kJointRShoulderPitch, kJointRShoulderRoll, kJointRShoulderYaw, kJointRElbowRoll,
-        kJointRElbowYaw,      kJointRWristRoll,    kJointRWristPitch,
+        kJointRightShoulderPitch, kJointRightShoulderRoll, kJointRightShoulderYaw, kJointRightElbowRoll,
+        kJointRightElbowYaw,      kJointRightWristRoll,    kJointRightWristPitch,
+    };
+    const ::std::vector<::std::string> torso{
+        kJointTorsoLift,
     };
     if (groupId == kJointGroupLeftArm)
         return left;
@@ -28,6 +31,8 @@ inline ::std::vector<::std::string> jointIdsForGroup(const ::std::string& groupI
         both.insert(both.end(), right.begin(), right.end());
         return both;
     }
+    if (groupId == kJointGroupTorso)
+        return torso;
     throw ::std::invalid_argument("unknown joint group: " + groupId);
 }
 
